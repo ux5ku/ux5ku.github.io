@@ -988,3 +988,130 @@ body {
 .ux5ku-header + .ux5ku-content {
   margin-top: 0 !important;
 }
+
+
+/* ===== FINAL TARGETED HIDES ===== */
+/* Hide the entire WP header template part (banner + site title + nav) */
+header.wp-block-template-part {
+  display: none !important;
+}
+
+/* Hide the WP footer template part */
+footer.wp-block-template-part {
+  display: none !important;
+}
+
+/* Hide WP banner image (1536x532 UX5KU banner) - we have our own hero */
+figure.wp-block-image.size-full.is-resized,
+figure.wp-block-image.is-style-rounded,
+img[src*="0706_106"] {
+  display: none !important;
+}
+
+/* Hide ALL wp-block-navigation elements (WP native nav) */
+nav.wp-block-navigation,
+.wp-block-navigation.is-responsive,
+.wp-block-navigation__container,
+.wp-block-navigation__toggle,
+.wp-block-navigation__modal-content,
+.wp-block-navigation__responsive-container,
+.wp-block-navigation__overlay-menu,
+.wp-block-navigation__submenu-container {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Hide wp-block-buttons (often contain social icons that duplicate) */
+.wp-block-buttons.is-layout-flex {
+  display: none !important;
+}
+
+/* Hide wp-block-social-links (Twitter, Instagram etc) */
+.wp-block-social-links,
+.wp-block-social-link {
+  display: none !important;
+}
+
+/* Hide site title paragraph in WP header */
+p.wp-block-site-title,
+.wp-block-site-title a {
+  display: none !important;
+}
+
+/* Hide "skip to content" link */
+.skip-link,
+a.skip-link,
+.screen-reader-text {
+  display: none !important;
+}
+
+/* Make password form properly styled and centered */
+.post-password-form {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 30px !important;
+  margin: 40px auto !important;
+  max-width: 500px !important;
+  text-align: center !important;
+  color: var(--text) !important;
+}
+.post-password-form p {
+  color: var(--text-muted) !important;
+  margin-bottom: 16px !important;
+}
+.post-password-form label {
+  color: var(--text) !important;
+  font-weight: 600 !important;
+  display: block !important;
+  margin-bottom: 8px !important;
+}
+.post-password-form input[type="password"] {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 10px 14px !important;
+  width: 100% !important;
+  margin-bottom: 12px !important;
+  font-size: 1rem !important;
+}
+.post-password-form input[type="submit"] {
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+  border: none !important;
+  padding: 10px 28px !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  width: 100% !important;
+  font-size: 1rem !important;
+}
+.post-password-form input[type="submit"]:hover {
+  background: var(--accent-dim) !important;
+}
+
+/* Remove excessive top spacing - our header is sticky */
+.ux5ku-content {
+  padding-top: 30px !important;
+}
+
+/* Style heading "Захищено: AnyTone" */
+h1.entry-title,
+.entry-title,
+.wp-block-post-title {
+  text-align: center !important;
+  color: var(--accent) !important;
+  border-bottom: 2px solid var(--border) !important;
+  padding-bottom: 16px !important;
+  margin-bottom: 24px !important;
+}
+
+/* Make sure content area is properly contained */
+main,
+.wp-block-post-content,
+.entry-content {
+  max-width: 800px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+}
