@@ -1115,3 +1115,69 @@ main,
   margin: 0 auto !important;
   padding: 0 20px !important;
 }
+
+
+/* ===== ULTRA TARGETED: Hide WP navigation responsive container (modal) ===== */
+.wp-block-navigation__responsive-container,
+.wp-block-navigation__responsive-container-content,
+.wp-block-navigation__responsive-container.is-menu-open,
+.wp-block-navigation__responsive-container.has-modal-open,
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close,
+#modal-2,
+#modal-2-content,
+div#modal-2,
+div#modal-2-content {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  left: -9999px !important;
+}
+
+/* Also hide the entire nav with aria-label="Навігація" or "Menu" */
+nav[aria-label="Навігація"],
+nav[aria-label="Menu"],
+nav[aria-label="Меню"],
+nav[aria-label="Navigation"] {
+  display: none !important;
+}
+
+/* Hide ALL wp-block-navigation regardless of state */
+nav.wp-block-navigation,
+.wp-block-navigation {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Make sure our injected header remains visible */
+.ux5ku-header,
+.ux5ku-header *,
+.ux5ku-menu,
+.ux5ku-menu * {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+  left: auto !important;
+}
+
+/* Force our menu list items to display */
+.ux5ku-menu li {
+  display: list-item !important;
+}
+
+/* ===== ABSOLUTE FINAL: nothing should override these ===== */
+/* Use maximum specificity */
+html body nav.wp-block-navigation,
+html body .wp-block-navigation__responsive-container,
+html body .wp-block-navigation__responsive-container-content,
+html body .wp-block-navigation__container,
+html body .wp-block-navigation__toggle,
+html body #modal-2,
+html body #modal-2-content,
+html body nav[aria-label="Навігація"],
+html body nav[aria-label="Menu"] {
+  display: none !important;
+}
