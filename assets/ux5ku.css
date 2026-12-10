@@ -1181,3 +1181,214 @@ html body nav[aria-label="Навігація"],
 html body nav[aria-label="Menu"] {
   display: none !important;
 }
+
+
+/* ===== CATEGORIES TILES ===== */
+.ux5ku-categories-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+  gap: 14px !important;
+  margin: 24px 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.ux5ku-category-tile {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 16px 20px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  text-decoration: none !important;
+  transition: all 0.2s !important;
+  color: var(--text) !important;
+}
+
+.ux5ku-category-tile:hover {
+  background: var(--card-hover) !important;
+  border-color: var(--accent) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.ux5ku-category-tile .cat-name {
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  color: var(--text) !important;
+}
+
+.ux5ku-category-tile .cat-count {
+  font-size: 0.8rem !important;
+  color: var(--text-muted) !important;
+  background: var(--bg) !important;
+  padding: 2px 8px !important;
+  border-radius: 10px !important;
+  display: inline-block !important;
+  width: fit-content !important;
+}
+
+/* ===== TABLE FIXES (STRONGER) ===== */
+/* Override ALL possible table backgrounds */
+table, tbody, thead, tfoot, tr, td, th,
+table *, tbody *, thead *, tfoot *, tr *, td *, th *,
+.wp-block-table table, .wp-block-table tbody, .wp-block-table thead,
+.wp-block-table tr, .wp-block-table td, .wp-block-table th,
+.wp-block-table table *, .wp-block-table tbody *, .wp-block-table thead *,
+.wp-block-table tr *, .wp-block-table td *, .wp-block-table th * {
+  background: transparent !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+table {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  overflow: hidden !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin: 1.5em 0 !important;
+  width: 100% !important;
+}
+
+thead {
+  background: var(--card-hover) !important;
+}
+
+th {
+  background: var(--card-hover) !important;
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+  padding: 12px 14px !important;
+  text-align: left !important;
+  border-bottom: 2px solid var(--border) !important;
+}
+
+td {
+  background: transparent !important;
+  color: var(--text) !important;
+  padding: 10px 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+tbody tr:nth-child(even) td {
+  background: var(--bg-alt) !important;
+}
+
+tbody tr:hover td {
+  background: var(--hover) !important;
+}
+
+/* WP block table overrides */
+.wp-block-table {
+  margin: 1.5em 0 !important;
+  overflow-x: auto !important;
+}
+
+.wp-block-table table {
+  width: 100% !important;
+}
+
+/* Figcaption fix */
+.wp-block-table figcaption,
+figcaption {
+  color: var(--text-muted) !important;
+  background: transparent !important;
+  text-align: center !important;
+  font-size: 0.85em !important;
+  margin-top: 0.5em !important;
+  padding: 8px !important;
+}
+
+/* ===== FIX has-text-align-* (remove inline styles that cause white bg) ===== */
+.has-text-align-left, .has-text-align-center, .has-text-align-right {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+/* Remove any inline background-color that might be white */
+[style*="background-color"],
+[style*="background:"] {
+  background-color: transparent !important;
+}
+
+/* But keep our own colored elements */
+.ux5ku-header, .ux5ku-footer, .ux5ku-category-tile, 
+.ux5ku-categories-grid, .card, .stat, .hero {
+  background-image: none !important;
+}
+
+/* ===== FIX WP CATEGORIES (in case some remain) ===== */
+.wp-block-categories-list,
+.wp-block-categories {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.wp-block-categories-list li,
+.wp-block-categories li {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 12px 16px !important;
+  margin: 0 !important;
+}
+
+.wp-block-categories-list .children,
+.wp-block-categories .children {
+  display: none !important; /* hide nested - we use flat grid */
+}
+
+/* ===== LAYOUT IMPROVEMENTS ===== */
+/* Better content spacing */
+.ux5ku-content {
+  padding-top: 30px !important;
+  padding-bottom: 30px !important;
+}
+
+/* Make text more readable */
+p, li, td, th {
+  font-size: 0.95rem !important;
+  line-height: 1.7 !important;
+}
+
+/* Strong contrast for body text */
+body, p, li, td, th, span, div {
+  color: var(--text) !important;
+}
+
+/* Muted text only when explicitly muted */
+.text-muted, .ux5ku-footer, .stat .lbl, 
+.wp-block-post-date, .wp-block-post-author__name {
+  color: var(--text-muted) !important;
+}
+
+/* ===== FIX BROKEN LINK PATTERNS ===== */
+/* Hide empty links that may remain after cleanup */
+a[href=""], a[href="#"], a:empty {
+  display: none !important;
+}
+
+/* ===== PAGE LAYOUT (center content) ===== */
+main, .wp-block-post-content, .entry-content,
+.wp-site-blocks > main {
+  max-width: 1000px !important;
+  margin: 0 auto !important;
+  padding: 20px !important;
+  width: 100% !important;
+}
+
+/* Make sidebars go below content on mobile */
+@media (max-width: 900px) {
+  .wp-block-column,
+  .wp-block-columns > * {
+    width: 100% !important;
+    flex-basis: 100% !important;
+  }
+}
