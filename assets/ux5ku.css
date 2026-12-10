@@ -1,0 +1,300 @@
+/* UX5KU Unified Dark Theme */
+:root {
+  --bg: #0f1419;
+  --card: #1a1f2e;
+  --border: #2a3142;
+  --text: #e8eaf6;
+  --text-muted: #8892b0;
+  --accent: #64ffda;
+  --accent-dim: #23d5ab;
+  --hover: #1e2a3a;
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(0,0,0,.3);
+}
+
+/* Force dark theme on all pages */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif !important;
+  line-height: 1.6 !important;
+}
+
+/* Override WordPress light backgrounds */
+body, .wp-site-blocks, .wp-block-group, .wp-block-post-content, 
+.wp-block-cover, .wp-block-template-part, .has-global-padding,
+.wp-block-header, .wp-block-footer, main, article, section,
+header.site-header, footer.site-footer {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* All text */
+h1, h2, h3, h4, h5, h6, p, span, div, li, td, th, blockquote {
+  color: var(--text) !important;
+}
+
+/* Links */
+a, a:link, a:visited {
+  color: var(--accent) !important;
+  text-decoration: none !important;
+  transition: color 0.2s !important;
+}
+a:hover {
+  color: var(--accent-dim) !important;
+}
+
+/* Images - keep them visible */
+img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 8px;
+  border: 1px solid var(--border) !important;
+}
+
+/* WordPress content blocks - dark theme */
+.wp-block-post-content, .entry-content, .wp-block-post-title,
+.wp-block-query, .wp-block-post-template {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  padding: 20px !important;
+}
+
+.wp-block-post-title, h1, h2 {
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 20px !important;
+}
+
+/* Code blocks */
+pre, code {
+  background: var(--card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  overflow-x: auto !important;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+  margin: 16px 0 !important;
+}
+th, td {
+  border: 1px solid var(--border) !important;
+  padding: 10px !important;
+  background: var(--card) !important;
+}
+th {
+  background: var(--hover) !important;
+  color: var(--accent) !important;
+}
+
+/* Blockquote */
+blockquote {
+  border-left: 4px solid var(--accent) !important;
+  background: var(--card) !important;
+  padding: 12px 20px !important;
+  margin: 16px 0 !important;
+  border-radius: 0 8px 8px 0 !important;
+}
+
+/* Lists */
+ul, ol {
+  margin: 12px 0 !important;
+  padding-left: 24px !important;
+}
+li {
+  margin: 6px 0 !important;
+}
+
+/* WordPress specific */
+.wp-block-button__link, .wp-element-button {
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+  border: none !important;
+  padding: 10px 20px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+
+/* Hide WordPress chrome we don't need */
+.wp-block-navigation__toggle, .wp-block-navigation__submenu-icon {
+  background: var(--card) !important;
+  color: var(--accent) !important;
+}
+
+/* Navigation container */
+.wp-block-navigation {
+  background: var(--card) !important;
+  padding: 8px !important;
+  border-radius: 8px !important;
+  margin: 12px 0 !important;
+}
+
+.wp-block-navigation a {
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+}
+
+.wp-block-navigation a:hover {
+  background: var(--hover) !important;
+}
+
+/* Footer */
+footer, .wp-block-template-part-footer, .site-footer {
+  border-top: 1px solid var(--border) !important;
+  padding: 24px 20px !important;
+  text-align: center !important;
+  color: var(--text-muted) !important;
+  margin-top: 40px !important;
+}
+
+/* Cards for grids */
+.wp-block-post {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 20px !important;
+  margin: 12px 0 !important;
+  transition: all 0.3s !important;
+}
+
+.wp-block-post:hover {
+  border-color: var(--accent) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+/* Pagination */
+.wp-block-query-pagination a, .page-numbers {
+  background: var(--card) !important;
+  color: var(--accent) !important;
+  padding: 8px 14px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  margin: 0 4px !important;
+  display: inline-block !important;
+}
+
+.wp-block-query-pagination a:hover, .page-numbers.current {
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .wp-block-post-content, .entry-content {
+    padding: 12px !important;
+  }
+  h1 { font-size: 1.6rem !important; }
+  h2 { font-size: 1.3rem !important; }
+}
+
+/* Custom UX5KU header (injected by JS) */
+.ux5ku-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 9999 !important;
+  background: rgba(15, 20, 25, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.ux5ku-nav {
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 20px !important;
+  height: 56px !important;
+}
+
+.ux5ku-logo {
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important;
+  text-decoration: none !important;
+}
+
+.ux5ku-logo span {
+  color: var(--text) !important;
+}
+
+.ux5ku-menu {
+  display: flex !important;
+  gap: 4px !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex-wrap: wrap !important;
+}
+
+.ux5ku-menu a {
+  color: var(--text-muted) !important;
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+  transition: all 0.2s !important;
+  white-space: nowrap !important;
+}
+
+.ux5ku-menu a:hover, .ux5ku-menu a.active {
+  color: var(--accent) !important;
+  background: var(--hover) !important;
+}
+
+.ux5ku-footer {
+  border-top: 1px solid var(--border) !important;
+  padding: 24px 20px !important;
+  text-align: center !important;
+  color: var(--text-muted) !important;
+  font-size: 0.85rem !important;
+  margin-top: 40px !important;
+  background: var(--bg) !important;
+}
+
+@media (max-width: 768px) {
+  .ux5ku-menu {
+    display: none !important;
+  }
+  .ux5ku-menu.active {
+    display: flex !important;
+    flex-direction: column !important;
+    position: absolute !important;
+    top: 56px !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: var(--bg) !important;
+    padding: 12px !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .ux5ku-toggle {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    cursor: pointer !important;
+    background: none !important;
+    border: none !important;
+  }
+  .ux5ku-toggle span {
+    width: 24px !important;
+    height: 2px !important;
+    background: var(--text) !important;
+    border-radius: 2px !important;
+  }
+}
+
+.ux5ku-toggle {
+  display: none !important;
+}
