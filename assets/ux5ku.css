@@ -895,3 +895,96 @@ footer.wp-block-template-part,
 .wp-block-separator.has-css-opacity {
   display: none !important;
 }
+
+
+/* ===== CRITICAL: Hide ALL WordPress native navigation ===== */
+/* This must come AFTER all other rules for max specificity */
+nav.wp-block-navigation,
+nav[aria-label="Навігація"],
+nav[aria-label="Menu"],
+nav[aria-label="Меню"],
+.wp-block-navigation.is-responsive,
+.wp-block-navigation__container,
+.wp-block-navigation__toggle,
+.wp-block-navigation__responsive-container,
+.wp-block-navigation__modal-content,
+.wp-block-navigation__overlay-menu,
+.wp-block-buttons.is-layout-flex,
+header .wp-block-buttons,
+.site-header .wp-block-buttons,
+.wp-block-template-part .wp-block-buttons {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Hide the entire header template part that contains nav */
+header.wp-block-template-part,
+.site-header,
+.wp-block-template-part[aria-label="Header"],
+.wp-block-template-part[aria-label="Шапка"] {
+  display: none !important;
+}
+
+/* But keep our header */
+.ux5ku-header {
+  display: block !important;
+  visibility: visible !important;
+  height: var(--nav-height) !important;
+}
+
+/* Hide banner/cover that duplicates our hero */
+.wp-block-cover.has-background-dim,
+.wp-block-cover.alignfull,
+.wp-block-cover__inner-container,
+figure.wp-block-cover {
+  display: none !important;
+}
+
+/* Hide WP site title/tagline - we have our own */
+.wp-block-site-title,
+.wp-block-site-tagline,
+.site-title,
+.site-tagline {
+  display: none !important;
+}
+
+/* Hide empty WP groups that create whitespace */
+.wp-block-group:empty {
+  display: none !important;
+}
+
+/* Center password form */
+.post-password-form,
+.password-form,
+form.post-password-form {
+  max-width: 500px !important;
+  margin: 30px auto !important;
+  text-align: center !important;
+  padding: 30px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+}
+
+/* Make sure first child of body after our header is the content wrapper */
+.ux5ku-content {
+  padding-top: 30px !important;
+}
+
+/* Remove extra spacing at top of WP pages */
+.wp-site-blocks,
+body > .wp-block-template-part,
+body > .wp-site-blocks {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Fix layout: make sure content starts below our header */
+body {
+  padding-top: 0 !important;
+}
+.ux5ku-header + .ux5ku-content {
+  margin-top: 0 !important;
+}
