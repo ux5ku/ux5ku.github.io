@@ -3,184 +3,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Сайт радіоаматора UX5KU - огляди рацій, антен, програмного забезпечення. Anytone, Baofeng, Zastone, Icom, TYT, Albrecht, DMR, Echolink.">
+<meta name="description" content="Сайт радіоаматора UX5KU - огляди рацій, антен, програмного забезпечення. Anytone, Baofeng, Zastone, Icom, TYT, DMR, Echolink.">
 <meta name="keywords" content="радіоаматор, UX5KU, рації, Anytone, Baofeng, Zastone, Icom, TYT, DMR, Echolink, антен, Рівне, Україна">
 <meta name="author" content="UX5KU">
-<meta name="robots" content="index, follow">
-<meta property="og:title" content="UX5KU - Сайт радіоаматора">
-<meta property="og:description" content="Огляди рацій, антен та програмного забезпечення для радіоаматорів">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ux5ku.pp.ua">
 <title>UX5KU - Сайт радіоаматора | Огляди рацій та антен</title>
+<link rel="stylesheet" href="assets/ux5ku.css">
 <style>
-:root{--bg:#0f1419;--card:#1a1f2e;--border:#2a3142;--text:#e8eaf6;--text-muted:#8892b0;--accent:#64ffda;--accent-dim:#23d5ab;--hover:#1e2a3a;--radius:12px;--shadow:0 4px 20px rgba(0,0,0,.3)}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-a{color:var(--accent);text-decoration:none;transition:color .2s}
-a:hover{color:var(--accent-dim)}
-.header{position:sticky;top:0;z-index:100;background:rgba(15,20,25,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:64px}
-.logo{font-size:1.5rem;font-weight:700;color:var(--accent);letter-spacing:-.5px}
-.logo span{color:var(--text)}
-.nav-menu{display:flex;gap:4px;list-style:none}
-.nav-menu a{color:var(--text-muted);padding:8px 16px;border-radius:8px;font-size:.9rem;font-weight:500;transition:all .2s}
-.nav-menu a:hover{color:var(--accent);background:var(--hover)}
-.menu-toggle{display:none;flex-direction:column;gap:4px;cursor:pointer;background:none;border:none}
-.menu-toggle span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
 .hero{max-width:1200px;margin:0 auto;padding:60px 20px;text-align:center}
-.hero h1{font-size:2.8rem;font-weight:800;margin-bottom:16px;background:linear-gradient(135deg,var(--accent),var(--text));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{font-size:1.2rem;color:var(--text-muted);max-width:600px;margin:0 auto 32px}
+.hero h1{font-size:2.6rem;font-weight:800;margin-bottom:16px;color:var(--accent);border:none}
+.hero p{font-size:1.15rem;color:var(--text-muted);max-width:680px;margin:0 auto 32px}
 .hero-stats{display:flex;justify-content:center;gap:40px;margin-top:40px;flex-wrap:wrap}
 .stat{text-align:center}
 .stat .num{font-size:2rem;font-weight:700;color:var(--accent)}
 .stat .lbl{font-size:.85rem;color:var(--text-muted)}
 .container{max-width:1200px;margin:0 auto;padding:0 20px}
-.section-title{font-size:1.8rem;font-weight:700;margin:48px 0 24px;display:flex;align-items:center;gap:12px}
+.section-title{font-size:1.8rem;font-weight:700;margin:48px 0 24px;display:flex;align-items:center;gap:12px;color:var(--accent)}
 .section-title::before{content:'';width:4px;height:28px;background:var(--accent);border-radius:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:48px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:all .3s;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-bottom:48px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:all .3s;text-decoration:none;display:block}
 .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow)}
-.card-icon{font-size:2rem;margin-bottom:12px}
-.card h3{font-size:1.1rem;font-weight:600;margin-bottom:8px}
-.card p{font-size:.9rem;color:var(--text-muted);line-height:1.5}
-.card a{display:inline-block;margin-top:12px;font-size:.85rem;font-weight:500}
-.footer{border-top:1px solid var(--border);padding:32px 20px;text-align:center;color:var(--text-muted);font-size:.85rem}
-.footer a{margin:0 8px}
-@media(max-width:768px){.nav-menu{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;padding:16px;border-bottom:1px solid var(--border)}.nav-menu.active{display:flex}.menu-toggle{display:flex}.hero h1{font-size:2rem}.hero p{font-size:1rem}.hero-stats{gap:24px}}
+.card-icon{font-size:2.2rem;margin-bottom:12px}
+.card h3{font-size:1.1rem;font-weight:600;margin-bottom:8px;color:var(--accent)!important;border:none!important;padding:0!important}
+.card p{font-size:.92rem;color:var(--text-muted);line-height:1.5}
+.intro{max-width:900px;margin:40px auto;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.intro h2{color:var(--accent);margin-bottom:16px}
+.intro p{color:var(--text-muted);line-height:1.7}
 </style>
 </head>
 <body>
-<header class="header">
-<nav class="nav">
-<a href="index.html" class="logo">UX5KU<span>.pp.ua</span></a>
-<ul class="nav-menu" id="navMenu">
-<li><a href="index.html">Головна</a></li>
-<li><a href="anytone/index.html">Anytone</a></li>
-<li><a href="baofeng/index.html">Baofeng</a></li>
-<li><a href="zastone/index.html">Zastone</a></li>
-<li><a href="tyt/index.html">TYT</a></li>
-<li><a href="icom/index.html">Icom</a></li>
-<li><a href="dmr/index.html">DMR</a></li>
-<li><a href="software/index.html">ПЗ</a></li>
-<li><a href="echolink/index.html">Echolink</a></li>
-<li><a href="dovid_pos/index.html">Довідник</a></li>
-</ul>
-<button class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('active')">
-<span></span><span></span><span></span>
-</button>
-</nav>
-</header>
 
 <section class="hero">
-<h1>Сайт радiоаматора UX5KU</h1>
-<p>Огляди рацiй, антен та програмного забезпечення для радiоаматорiв. Anytone, Baofeng, Zastone, Icom, TYT, DMR, Echolink та багато iншого.</p>
+<h1>Сайт радіоаматора UX5KU</h1>
+<p>Огляди рацій, антен та програмного забезпечення для радіоаматорів. AnyTone, Baofeng, Zastone, Icom, TYT, DMR, EchoLink, софт для SDR та антен, інструкції й довідники.</p>
 <div class="hero-stats">
-<div class="stat"><div class="num">50+</div><div class="lbl">Оглядiв</div></div>
-<div class="stat"><div class="num">20+</div><div class="lbl">Брендiв</div></div>
+<div class="stat"><div class="num">50+</div><div class="lbl">Оглядів</div></div>
+<div class="stat"><div class="num">20+</div><div class="lbl">Брендів</div></div>
 <div class="stat"><div class="num">100%</div><div class="lbl">Українською</div></div>
+<div class="stat"><div class="num">SDR</div><div class="lbl">Софт & Антени</div></div>
 </div>
 </section>
 
 <div class="container">
 
-<h2 class="section-title">Популярнi огляди</h2>
+<div class="intro">
+<h2>Про сайт</h2>
+<p>Вітаю! Я UX5KU (колишній UR5KDK), радіоаматор з міста Оржів, Рівненська область. 
+На цьому сайті я ділюсь оглядами рацій різних брендів, налаштуванням цифрового зв'язку (DMR, EchoLink), 
+програмним забезпеченням для радіоаматорів (SDR, SVXLink, антенний софт), а також корисними довідниками та інструкціями.</p>
+<p>Тут ви знайдете матеріали про радіостанції AnyTone, Baofeng, Zastone, TYT, Icom, огляди DMR-радіостанцій 
+та налаштування EchoLink. Окремий розділ присвячений програмному забезпеченню — для SDR, супутників, 
+антен, цифрових режимів. Усе українською мовою.</p>
+</div>
+
+<h2 class="section-title">Радіостанції</h2>
 <div class="grid">
-
-<a href="anytone/index.html" class="card" style="text-decoration:none;color:inherit">
+<a href="anytone/index.html" class="card">
 <div class="card-icon">📻</div>
-<h3>Anytone</h3>
-<p>Огляди рацiй Anytone: AT-D878, AT-D868 та iншi. Налаштування, програмування, DMR.</p>
-<span style="color:var(--accent)">Читати →</span>
+<h3>AnyTone</h3>
+<p>Огляди та налаштування рацій AnyTone: D878, D868, AT-D578 та інших. Інструкції для DMR та аналогового зв'язку.</p>
 </a>
-
-<a href="baofeng/index.html" class="card" style="text-decoration:none;color:inherit">
-<div class="card-icon">📡</div>
+<a href="baofeng/index.html" class="card">
+<div class="card-icon">📻</div>
 <h3>Baofeng</h3>
-<p>Baofeng UV-5R, BF-F8HP, UV-82. Бюджетнi рацiї для початкiвцiв. Налаштування, прошивки.</p>
-<span style="color:var(--accent)">Читати →</span>
+<p>Огляди бюджетних рацій Baofeng: UV-5R, UV-9R, BF-F8HP. Настройка, прошивки, аксесуари.</p>
 </a>
-
-<a href="zastone/index.html" class="card" style="text-decoration:none;color:inherit">
-<div class="card-icon">🔋</div>
+<a href="zastone/index.html" class="card">
+<div class="card-icon">📻</div>
 <h3>Zastone</h3>
-<p>Огляди рацiй Zastone. DMR, аналоговi моделi. Програмування та налаштування.</p>
-<span style="color:var(--accent)">Читати →</span>
+<p>Радіостанції Zastone: огляди, налаштування, порівняння з аналогами.</p>
 </a>
-
-<a href="tyt/index.html" class="card" style="text-decoration:none;color:inherit">
-<div class="card-icon">📶</div>
+<a href="tyt/index.html" class="card">
+<div class="card-icon">📻</div>
 <h3>TYT</h3>
-<p>TYT TH-UV8000, TH-9800. Огляди, налаштування, порівняння з аналогами.</p>
-<span style="color:var(--accent)">Читати →</span>
+<p>Рації TYT: MD-380, MD-390, MD-UV380. DMR-налаштування, прошивки, кодепліоти.</p>
 </a>
-
-<a href="icom/index.html" class="card" style="text-decoration:none;color:inherit">
-<div class="card-icon">🎛️</div>
+<a href="icom/index.html" class="card">
+<div class="card-icon">📻</div>
 <h3>Icom</h3>
-<p>Професiйне обладнання Icom. КВ/УКВ трансивери, мобiльнi радiостанцiї.</p>
-<span style="color:var(--accent)">Читати →</span>
+<p>Професійні радіостанції Icom: огляди, налаштування, інструкції користувача.</p>
 </a>
+</div>
 
-<a href="dmr/index.html" class="card" style="text-decoration:none;color:inherit">
-<div class="card-icon">💻</div>
+<h2 class="section-title">Цифровий зв'язок</h2>
+<div class="grid">
+<a href="dmr/index.html" class="card">
+<div class="card-icon">🔢</div>
 <h3>DMR</h3>
-<p>C Digital Mobile Radio. Налаштування кодекiв, таймслотiв, колiр кодiв, репiтерiв.</p>
-<span style="color:var(--accent)">Читати →</span>
+<p>Digital Mobile Radio — цифровий стандарт. Налаштування кодеплугів, BrandMeister, TG,热点и.</p>
+</a>
+<a href="echolink/index.html" class="card">
+<div class="card-icon">🌐</div>
+<h3>EchoLink</h3>
+<p>Система EchoLink для радіоаматорів. Підключення до нод, налаштування, конфігурація.</p>
 </a>
 </div>
 
 <h2 class="section-title">Програмне забезпечення</h2>
 <div class="grid">
-<a href="software/index.html" class="card" style="text-decoration:none;color:inherit">
-<div class="card-icon">⚙️</div>
-<h3>Софт для радiоаматора</h3>
-<p>Програми для програмування рацiй, SDR, Echolink, APRS, логування. Безкоштовно.</p>
-<span style="color:var(--accent)">Завантажити →</span>
+<a href="software/index.html" class="card">
+<div class="card-icon">💾</div>
+<h3>Софт для радіоаматора</h3>
+<p>Огляди та інструкції з ПЗ для радіоаматорів: SDR-програми, антенний софт, супутниковий зв'язок, цифрові режими, SVXLink.</p>
 </a>
-
-<a href="echolink/index.html" class="card" style="text-decoration:none;color:inherit">
-<div class="card-icon">🌐</div>
-<h3>Echolink</h3>
-<p>Налаштування Echolink - VoIP для радiоаматорiв. Пiдключення до нодiв, репiтерiв.</p>
-<span style="color:var(--accent)">Читати →</span>
+<a href="category/soft_for_amator/svxlink/index.html" class="card">
+<div class="card-icon">🎙️</div>
+<h3>SVXLink</h3>
+<p>SvxLink — VoIP-шлюз для радіоаматорів. Налаштування EchoLink/Reflector, конфігурація, оптимізація.</p>
 </a>
-
-<a href="dovid_pos/index.html" class="card" style="text-decoration:none;color:inherit">
-<div class="card-icon">📖</div>
-<h3>Довiдник</h3>
-<p>Корисна iнформацiя для радiоаматорiв. Частоти, коди, таблицi, схеми.</p>
-<span style="color:var(--accent)">Вiдкрити →</span>
+<a href="category/soft_for_amator/%D1%81%D0%BE%D1%84%D1%82-%D0%B4%D0%BB%D1%8F-%D1%80%D0%BE%D0%B1%D0%BE%D1%82%D0%B8-%D0%B7-%D0%B0%D0%BD%D1%82%D0%B5%D0%BD%D0%B0%D0%BC%D0%B8/index.html" class="card">
+<div class="card-icon">📡</div>
+<h3>Софт для антен</h3>
+<p>Програми для моделювання та розрахунку антен: MMANA-GAL, 4nec2, EZNEC, антений софт.</p>
 </a>
-
-<a href="my-log-book/index.html" class="card" style="text-decoration:none;color:inherit">
-<div class="card-icon">📝</div>
-<h3>Мiй лог-бук</h3>
-<p>Журнал радiозв'язкiв. QSO, QSL, DX-експедицiї, статистика.</p>
-<span style="color:var(--accent)">Переглянути →</span>
+<a href="category/soft_for_amator/sdr_software/index.html" class="card">
+<div class="card-icon">📻</div>
+<h3>SDR Software</h3>
+<p>Програми для SDR-приймачів: SDR#, GQRX, HDSDR, SDRangel, DSD+, OpenWebRX.</p>
+</a>
+<a href="category/soft_for_amator/%D1%81%D0%BE%D1%84%D1%82-%D0%B4%D0%BB%D1%8F-%D1%80%D0%BE%D0%B1%D0%BE%D1%82%D0%B8-%D0%BD%D0%B0-%D1%81%D1%83%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA%D0%B0%D1%85/index.html" class="card">
+<div class="card-icon">🛰️</div>
+<h3>Софт для супутників</h3>
+<p>Програми для супутникового зв'язку: WXtoImg, Gpredict, SDR-прийом погодних супутників.</p>
+</a>
+<a href="category/soft_for_amator/digital/index.html" class="card">
+<div class="card-icon">📶</div>
+<h3>Цифрові режими</h3>
+<p>ПЗ для цифрових режимів: WSJT-X, FLDIGI, Multipsk, JT65, FT8, JT9.</p>
+</a>
+<a href="category/soft_for_amator/hardware-magazines/index.html" class="card">
+<div class="card-icon">📚</div>
+<h3>Журнали та залізо</h3>
+<p>Апаратні журнали, довідники по залізу, огляди обладнання.</p>
 </a>
 </div>
 
-<h2 class="section-title">Останнi статтi</h2>
+<h2 class="section-title">Довідники та Лог</h2>
 <div class="grid">
-<a href="2026/08/18/налаштування-pbx-asterisk-та-svxlink-простий-старт-для/index.html" class="card" style="text-decoration:none;color:inherit">
-<div class="card-icon">📞</div>
-<h3>Налаштування PBX Asterisk та SVXLink</h3>
-<p>Простий старт для радiоаматорiв. Пiдключення рацiї до VoIP мережi через Asterisk + SVXLink.</p>
-<span style="color:var(--accent)">Читати →</span>
+<a href="dovid_pos/index.html" class="card">
+<div class="card-icon">📖</div>
+<h3>Довідники та інструкції</h3>
+<p>Довідники, посібники, інструкції для радіоаматорів. DMR-info, EchoLink-help, програмування.</p>
+</a>
+<a href="my-log-book/index.html" class="card">
+<div class="card-icon">📋</div>
+<h3>MY LOG BOOK</h3>
+<p>Мій радіоаматорський логбук. Записи QSO, спостереження, статистика.</p>
+</a>
+<a href="korisni-veb-sayti-dlya-radioamatoriv/index.html" class="card">
+<div class="card-icon">🔗</div>
+<h3>Корисні посилання</h3>
+<p>Корисні веб-сайти для радіоаматорів. Ресурси, форуми, онлайн-сервіси.</p>
+</a>
+<a href="2026/08/18/налаштування-pbx-asterisk-та-svxlink-простий-старт-для/index.html" class="card">
+<div class="card-icon">🚀</div>
+<h3>Asterisk + SvxLink</h3>
+<p>Стаття: налаштування PBX Asterisk та SvxLink — простий старт для радіоаматора. VoIP-шлюз, EchoLink.</p>
 </a>
 </div>
 
 </div>
 
-<footer class="footer">
-<p>© 2020-2026 UX5KU. Всi права захищенi.</p>
-<p><a href="index.html">Головна</a> · <a href="dovid_pos/index.html">Довiдник</a> · <a href="my-log-book/index.html">Лог-бук</a> · <a href="feed/index.html">RSS</a></p>
-<p>QTH: Рiвне, Україна · Locator: KN59HX · Call: UX5KU</p>
-</footer>
-
-<script>
-// Lazy load images
-document.addEventListener('DOMContentLoaded',function(){var imgs=document.querySelectorAll('img[data-src]');imgs.forEach(function(img){var obs=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){img.src=img.dataset.src;obs.unobserve(img)}})},{rootMargin:'100px'});obs.observe(img)})});
-</script>
+<script src="assets/ux5ku.js"></script>
 </body>
 </html>
