@@ -71,7 +71,7 @@
         '<a href="' + prefix + 'software/index.html">Софт</a> · ' +
         '<a href="' + prefix + 'dovid_pos/index.html">Довідники</a> · ' +
         '<a href="https://github.com/ux5ku" target="_blank" rel="noopener">GitHub</a> · ' +
-        '<a href="' + prefix + 'korisni-veb-sayti-dlya-radioamatoriv/index.html">Корисні посилання</a>' +
+        '<a href="' + prefix + 'корисні-веб-сайти-для-радіоаматорів/index.html">Корисні посилання</a>' +
       '</p>' +
       '<p style="opacity: 0.6; font-size: 0.8rem;">© 2024-' + year + ' UX5KU (Оржів, Рівненська область). Всі матеріали українською мовою.</p>' +
     '</footer>';
