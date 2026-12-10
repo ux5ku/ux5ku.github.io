@@ -694,3 +694,204 @@ body {
   margin-bottom: 1.5em !important;
   font-style: italic !important;
 }
+
+
+/* ===== WORDPRESS NAVIGATION HIDES ===== */
+/* Hide WP native navigation - we have our own */
+.wp-block-navigation,
+.wp-block-navigation__container,
+.wp-block-navigation__responsive-container,
+.wp-block-navigation__toggle,
+.wp-block-buttons > .wp-block-button,
+.site-header,
+.wp-block-template-part > .wp-block-buttons,
+header.wp-block-template-part {
+  /* Keep but make invisible only the navigation parts */
+}
+
+/* Specifically hide WP navigation menu that appears in middle of page */
+.wp-block-navigation:not(.ux5ku-menu) {
+  display: none !important;
+}
+
+/* Hide WP navigation buttons in header area */
+.wp-block-buttons .wp-block-button .wp-block-button__link {
+  /* Hide these - they're duplicates */
+}
+
+/* If there's a header with nav buttons + banner, hide the nav buttons */
+.wp-block-template-part .wp-block-buttons,
+header .wp-block-buttons,
+.site-header .wp-block-buttons {
+  display: none !important;
+}
+
+/* ===== PASSWORD FORM STYLING ===== */
+.post-password-form, .password-form {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 30px !important;
+  margin: 30px auto !important;
+  max-width: 500px !important;
+  text-align: center !important;
+}
+.post-password-form p, .password-form p {
+  color: var(--text-muted) !important;
+  margin-bottom: 1em !important;
+}
+.post-password-form label, .password-form label {
+  color: var(--text) !important;
+  display: block !important;
+  margin-bottom: 8px !important;
+  font-weight: 600 !important;
+}
+.post-password-form input[type="password"], .password-form input[type="password"] {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 10px 14px !important;
+  margin: 0 4px !important;
+  width: 60% !important;
+}
+.post-password-form input[type="submit"], .password-form input[type="submit"] {
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+  border: none !important;
+  padding: 10px 24px !important;
+  border-radius: var(--radius-sm) !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
+  width: auto !important;
+}
+
+/* Hide the cover/banner with site title - it's duplicate of our header */
+.wp-block-cover.has-background-dim,
+.wp-block-cover.alignfull,
+.wp-block-cover.has-custom-content-position {
+  display: none !important;
+}
+
+/* Hide WP site title in body - we have logo in header */
+.wp-block-site-title,
+.wp-block-site-title a {
+  font-size: 0 !important;
+  visibility: hidden !important;
+  display: none !important;
+}
+
+/* Hide WP tagline */
+.wp-block-site-tagline,
+.wp-block-post-terms,
+p.has-text-align-center {
+  /* keep some, hide others */
+}
+
+/* Hide duplicate "Веб-cайт радіоаматора UX5KU" site title in body */
+.wp-block-site-title,
+.site-title {
+  display: none !important;
+}
+
+/* ===== CLEAN UP LAYOUT ===== */
+/* Remove excessive top padding from WP */
+.wp-site-blocks > * + * {
+  margin-top: 0 !important;
+}
+
+/* Hide empty sections */
+.wp-block-group:empty,
+.wp-block-template-part:empty {
+  display: none !important;
+}
+
+/* Better spacing for category pages */
+.wp-block-query-pagination {
+  margin: 30px 0 !important;
+  text-align: center !important;
+}
+
+/* Hide the WordPress native skip link (we have our own menu) */
+.screen-reader-text,
+.skip-link,
+.wp-block-skip-link {
+  display: none !important;
+}
+
+/* Clean up footer - hide WP footer since we have our own */
+footer.wp-block-template-part,
+.site-footer,
+.wp-block-template-part[aria-label="Footer"] {
+  display: none !important;
+}
+
+/* Make sure our footer appears */
+.ux5ku-footer {
+  display: block !important;
+}
+
+/* ===== ARTICLE SPECIFIC ===== */
+/* Style article body text */
+.wp-block-post-content p,
+.entry-content p {
+  color: var(--text) !important;
+  line-height: 1.8 !important;
+  margin-bottom: 1.2em !important;
+}
+
+/* Headings inside content */
+.wp-block-post-content h1,
+.wp-block-post-content h2,
+.wp-block-post-content h3,
+.entry-content h1,
+.entry-content h2,
+.entry-content h3 {
+  margin-top: 1.5em !important;
+  margin-bottom: 0.6em !important;
+}
+
+/* Lists inside content */
+.wp-block-post-content ul,
+.wp-block-post-content ol,
+.entry-content ul,
+.entry-content ol {
+  margin: 1em 0 !important;
+  padding-left: 2em !important;
+}
+
+/* ===== SEARCH ===== */
+.wp-block-search {
+  display: flex !important;
+  gap: 8px !important;
+  margin: 20px 0 !important;
+}
+.wp-block-search__input {
+  flex: 1 !important;
+}
+
+/* ===== CATEGORIES LIST ===== */
+.wp-block-categories-list,
+.wp-block-archives-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 1em 0 !important;
+}
+.wp-block-categories-list li,
+.wp-block-archives-list li {
+  padding: 8px 14px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  margin: 4px 0 !important;
+}
+.wp-block-categories-list a,
+.wp-block-archives-list a {
+  display: block !important;
+  padding: 4px 0 !important;
+}
+
+/* Hide WP footer separator */
+.wp-block-separator.has-css-opacity {
+  display: none !important;
+}
