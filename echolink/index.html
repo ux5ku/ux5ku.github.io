@@ -3,50 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Сайт радіоаматора UX5KU - огляди рацій, антен, програмного забезпечення">
-<meta name="author" content="UX5KU">
+<meta name="description" content="Сайт радіоаматора UX5KU">
 <title>EchoLink — UX5KU</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
 <div class="content">
-<h1>EchoLink</h1>
+<h1>Система EchoLink</h1>
+Traceback (most recent call last):
+  File "<string>", line 12, in <module>
+  File "/usr/lib/python3.11/re/__init__.py", line 176, in search
+    return _compile(pattern, flags).search(string)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/re/__init__.py", line 294, in _compile
+    p = _compiler.compile(pattern, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/re/_compiler.py", line 743, in compile
+    p = _parser.parse(p, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/re/_parser.py", line 980, in parse
+    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/re/_parser.py", line 455, in _parse_sub
+    itemsappend(_parse(source, state, verbose, nested + 1,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/re/_parser.py", line 612, in _parse
+    raise source.error(msg, len(this) + 1 + len(that))
+re.error: bad character range p-b at position 20
 
-<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Про EchoLink</a></div>
-
-
-
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Реєстрація в EchoLink</a></div>
-
-
-
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Огляд програми EchoLink</a></div>
-
-
-
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.echolink.org/pingTest.jsp" target="_blank" rel="noreferrer noopener">Перевірка брандмауера/маршрутизатора</a></div>
-
-
-
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.echolink.org/links.jsp" target="_blank" rel="noreferrer noopener">Статус посилання EchoLink</a></div>
-
-
-
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Завантажити EchoLink на ПК</a></div>
-
-
-
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Запитання / відповіді про роботу EchoLink</a></div>
-
-
-
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Схеми інтерфейсів</a></div>
-
-
-
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">EchoLink proxy</a>
 </div>
 <script src="assets/script.js"></script>
 </body>
