@@ -10,36 +10,443 @@
 <body>
 <div class="content">
 <h1>Asterisk vs SvxLink радіо-шлюз для радіоаматорів</h1>
-Traceback (most recent call last):
-  File "<string>", line 4, in <module>
-  File "/usr/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.11/urllib/request.py", line 519, in open
-    response = self._open(req, data)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.11/urllib/request.py", line 536, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/usr/lib/python3.11/urllib/request.py", line 1390, in http_open
-    return self.do_open(http.client.HTTPConnection, req)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.11/urllib/request.py", line 1361, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-  File "/usr/lib/python3.11/http/client.py", line 1311, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-  File "/usr/lib/python3.11/http/client.py", line 1322, in _send_request
-    self.putrequest(method, url, **skips)
-  File "/usr/lib/python3.11/http/client.py", line 1160, in putrequest
-    self._output(self._encode_request(request))
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.11/http/client.py", line 1240, in _encode_request
-    return request.encode('ascii')
-           ^^^^^^^^^^^^^^^^^^^^^^^
-UnicodeEncodeError: 'ascii' codec can't encode characters in position 16-27: ordinal not in range(128)
+
+<div class="svx-article">
+<div class="svx-badge">Amateur Radio — Побудова радіо-шлюзу</div>
+<h1>Встановлення <em>Asterisk</em> та <em>SvxLink</em> радіо-шлюзу для аматорської станції</h1>
+<div class="svx-meta">Автор: UR5KDK &nbsp;|&nbsp; Серпень 2026 &nbsp;|&nbsp; ~25 хв читання</div>
+
+<h2 id="intro">1. Що таке Asterisk та SvxLink</h2>
+<p><strong>Asterisk</strong> — це потужна відкрита PBX (Private Branch Exchange), яка дозволяє створювати телефонні системи на базі протоколу SIP. Для аматорського радіозв&#8217;язку Asterisk є ключовим компонентом, що дає змогу поєднувати радіо-обладнання з IP-мережею та надавати доступ до радіоканалу через SIP-клієнти на будь-яких пристроях — смартфоні, комп&#8217;ютері, планшеті.</p>
+<p><strong>SvxLink</strong> — це програмний пакет для аматорського радіозв&#8217;язку, який реалізує функції EchoLink, DMR мостів, автоматичних репетиторів та радіо-шлюзів. SvxLink підключається до Asterisk через SIP-транк, що дозволяє аматорам підключатися до радіостанції remotely — з будь-якого місця світу де є інтернет.</p>
+<div class="svx-box info">
+<b>💡 Для чого це потрібно?</b></p>
+<p>Ви зможете керувати своєю радіостанцією (передавати, приймати, перемикати частоти) зі звичайного SIP-телефону або смартфона, знаходячись за тисячі кілометрів від неї. Це особливо корисно для радіо-експедицій та remotely контрольованих станцій.</p>
+</div>
+<h2 id="arch">2. Архітектура радіо-шлюзу</h2>
+<p>Нижче наведена схема роботи всієї системи. Розуміння цієї архітектури допоможе вам правильно налаштувати кожен компонент та швидше виявляти проблеми в разі їх виникнення.</p>
+<div class="svx-diagram">
+<div class="d-row">
+<span class="node sip">SIP клієнт</span><br />
+<span class="arr">↔</span><br />
+<span class="node core">Asterisk PBX</span><br />
+<span class="arr">↔ SIP транк</span><br />
+<span class="node core">SvxLink</span><br />
+<span class="arr">↔ аудіо</span><br />
+<span class="node radio">Трансивер РА</span>
+</div>
+<div class="d-sub">смартфон / комп&#8217;ютер &nbsp;&nbsp;&nbsp; 192.168.88.x &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; localhost &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; soundcard / GPIO</div>
+</div>
+<p>Принцип роботи: ваш SIP-телефон підключається до Asterisk як клієнт. Asterisk з&#8217;єднується з SvxLink через локальний SIP-транк. SvxLink керує радіо-інтерфейсом (звукова карта, інтерфейсна плата або GPIO піни Raspberry Pi) та керує передавачем/приймачем.</p>
+<h2 id="hw">3. Апаратні вимоги</h2>
+<p>Для розгортання радіо-шлюзу вам знадобиться сервер або міні-ПК з постійним підключенням до інтернету. Нижче наведені мінімальні вимоги для базового функціонування.</p>
+<div class="svx-tbl-wrap">
+<table>
+<tr>
+<th>Компонент</th>
+<th>Мінімум</th>
+<th>Рекомендовано</th>
+</tr>
+<tr>
+<td>CPU</td>
+<td>1 ядро x86_64</td>
+<td>2+ ядра (Intel/AMD)</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>512 МБ</td>
+<td>1 ГБ+</td>
+</tr>
+<tr>
+<td>Диск</td>
+<td>4 ГБ SSD</td>
+<td>8+ ГБ SSD</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Debian 12 Bookworm</td>
+<td>Debian 12 (Proxmox LXC)</td>
+</tr>
+<tr>
+<td>Мережа</td>
+<td>Постійне IP, порти 5060/10000-20000</td>
+<td>Постійне IP + DDNS</td>
+</tr>
+<tr>
+<td>Аудіо</td>
+<td>USB звукова карта</td>
+<td>Інтерфейсна плата (URI/Westmount)</td>
+</tr>
+</table>
+</div>
+<div class="svx-box warn">
+<b>⚠️ Важливо про аудіо</b></p>
+<p>Не використовуйте відтворення звуку через HDMI або вбудовану звукову карту материнської плати — вони можуть створювати перешкоди. Використовуйте окрему USB-карту або спеціалізовану радіо-інтерфейсну плату.</p>
+</div>
+<h2 id="install-asterisk">4. Встановлення Asterisk</h2>
+<h3>4.1. Підготовка системи</h3>
+<p>Перед встановленням оновіть систему та встановіть необхідні залежності. Усі команди виконуються від root або через <code>sudo</code>. Цей крок гарантує, що ви матимете останні версії пакетів та потрібні бібліотеки для компіляції.</p>
+<pre><code><span class="cm"># Оновлення системи</span>
+apt update && apt upgrade -y
+
+<span class="cm"># Необхідні залежності для Asterisk</span>
+apt install -y build-essential wget libssl-dev libncurses5-dev \\
+  libnewt-dev libxml2-dev libsqlite3-dev libjansson-dev \\
+  libopus-dev libspeexdsp-dev uuid-dev libedit-dev</code></pre>
+<h3>4.2. Завантаження та встановлення</h3>
+<p>Рекомендується встановлювати Asterisk з вихідного коду — це дає можливість увімкнути потрібні модулі (зокрема OPUS кодек). На момент написання актуальна версія 22.x.</p>
+<pre><code><span class="cm"># Завантаження Asterisk 22</span>
+cd /usr/src
+wget https://downloads.asterisk.org/pub/telephony/asterisk/asterisk-22-current.tar.gz
+tar -xzf asterisk-22-current.tar.gz
+cd asterisk-22*</code></pre>
+<pre><code><span class="cm"># Бібліотеки MP3 + конфігурація + компіляція</span>
+contrib/scripts/get_mp3_source.sh
+
+./configure --with-jansson --with-opus --with-speexdsp
+make -j$(nproc)
+make install
+make samples
+make config
+
+<span class="cm"># Створення користувача та запуск</span>
+useradd -r -d /var/lib/asterisk -s /sbin/nologin asterisk
+chown -R asterisk:asterisk /etc/asterisk /var/lib/asterisk /var/log/asterisk /var/spool/asterisk
+systemctl enable asterisk && systemctl start asterisk
+systemctl status asterisk</code></pre>
+<div class="svx-box ok">
+<b>✅ Перевірка</b></p>
+<p>Після встановлення перевірте: <code>asterisk -rvvv</code> повинен показати CLI консоль. Введіть <code>core show version</code> для перевірки версії.</p>
+</div>
+<h2 id="config-asterisk">5. Налаштування SIP в Asterisk</h2>
+<h3>5.1. Налаштування модулів</h3>
+<p>У сучасних версіях Asterisk (18+) SIP працює через модуль <code>res_pjsip</code>. Відредагуйте файл <code>/etc/asterisk/modules.conf</code>:</p>
+<pre><code>[modules]
+autoload=yes
+
+<span class="cm"># Увімкнення SIP модулів</span>
+load => res_pjsip.so
+load => res_pjsip_transport_udp.so
+load => res_pjsip_endpoint_identifier_ip.so
+
+<span class="cm"># Вимкнути старий chan_sip</span>
+noload => chan_sip.so</code></pre>
+<h3>5.2. Створення SIP транку для SvxLink</h3>
+<p>Цей транк з&#8217;єднує Asterisk з SvxLink. SvxLink підключається як SIP-клієнт до Asterisk на локальну адресу. Файл <code>/etc/asterisk/pjsip.conf</code>:</p>
+<pre><code><span class="cm">; === Транспорт ===</span>
+[transport-udp]
+type=transport
+protocol=udp
+bind=0.0.0.0
+port=5060
+
+<span class="cm">; === SvxLink endpoint ===</span>
+[svxlink-endpoint]
+type=endpoint
+context=from-svxlink
+disallow=all
+allow=ulaw
+allow=alaw
+allow=opus
+auth=svxlink-auth
+aors=svxlink-aor
+direct_media=no
+
+[svxlink-auth]
+type=auth
+auth_type=userpass
+username=svxlink
+password=<span class="st">YOUR_SECURE_PASSWORD</span>
+
+[svxlink-aor]
+type=aor
+max_contacts=1
+
+<span class="cm">; === Реєстрація SvxLink в Asterisk ===</span>
+[svxlink-registration]
+type=registration
+outbound_auth=svxlink-auth
+server_uri=sip:127.0.0.1:5060
+client_uri=sip:svxlink@127.0.0.1:5060
+retry_interval=60</code></pre>
+<h3>5.3. Діал-план (extensions.conf)</h3>
+<p>Діал-план визначає маршрутизацію дзвінків. Створимо контекст для підключення до радіостанції та тестовий номер. Файл <code>/etc/asterisk/extensions.conf</code>:</p>
+<pre><code>[default]
+
+<span class="cm">; SIP клієнти телефонують на 7000 — підключення до радіо</span>
+exten => 7000,1,Answer()
+exten => 7000,n,Dial(PJSIP/svxlink-endpoint)
+exten => 7000,n,Hangup()
+
+<span class="cm">; Вхідні дзвінки від SvxLink</span>
+[from-svxlink]
+exten => s,1,Answer()
+exten => s,n,Echo()
+<span class="cm">; exten => s,n,Dial(PJSIP/myphone)  ; або до конкретного телефону</span></code></pre>
+<h3>5.4. SIP-клієнт (ваш телефон)</h3>
+<p>Додайте свій SIP-телефон як endpoint для підключення до радіостанції з будь-якого пристрою в мережі:</p>
+<pre><code><span class="cm">; === Ваш SIP телефон ===</span>
+[myphone-endpoint]
+type=endpoint
+context=default
+disallow=all
+allow=ulaw
+allow=alaw
+allow=opus
+auth=myphone-auth
+aors=myphone-aor
+direct_media=no
+
+[myphone-auth]
+type=auth
+auth_type=userpass
+username=<span class="st">ur5kdk</span>
+password=<span class="st">YOUR_PHONE_PASSWORD</span>
+
+[myphone-aor]
+type=aor
+max_contacts=5</code></pre>
+<p>Після змін перезавантажте Asterisk:</p>
+<pre><code>asterisk -rx "core reload"
+asterisk -rx "pjsip list endpoints"</code></pre>
+<h2 id="install-svxlink">6. Встановлення SvxLink</h2>
+<p>SvxLink є в репозиторії Debian, але рекомендується збирати з останнього вихідного коду для актуальних функцій, включаючи DMR. Процес: встановлення залежностей, завантаження з GitHub, компіляція та налаштування.</p>
+<pre><code><span class="cm"># Залежності для SvxLink</span>
+apt install -y git cmake g++ libsigc++-3.0-dev libgsm1-dev \\
+  libpopt-dev tcl8.6-dev libasound2-dev libopus-dev \\
+  libspeexdsp-dev libgcrypt20-dev libjsoncpp-dev \\
+  groff-base alsa-utils sox
+
+<span class="cm"># Завантаження з GitHub</span>
+cd /usr/src
+git clone https://github.com/sm0svx/svxlink.git
+cd svxlink
+mkdir build && cd build
+
+cmake -DWITH_NATIVE_AUDIO=ON \\
+  -DWITH_OGG_OPUS=ON \\
+  ..
+
+make -j$(nproc)
+make install
+ldconfig</code></pre>
+<div class="svx-box warn">
+<b>⚠️ Проблеми з компіляцією?</b></p>
+<p>Якщо cmake видає помилку про незнайдені залежності — переконайтеся що встановлені всі -dev пакети. Часта проблема: відсутність <code>libsigc++-3.0-dev</code> — в Debian 12 він називається саме так, не плутайте з версією 2.x.</p>
+</div>
+<h2 id="config-svxlink">7. Налаштування SvxLink</h2>
+<h3>7.1. Головний конфіг (svxlink.conf)</h3>
+<p>Головний конфігураційний файл знаходиться в <code>/etc/svxlink/svxlink.conf</code>. Тут задається логіка, модулі та зв&#8217;язок між ними:</p>
+<pre><code>[GLOBAL]
+MODULE_PATH=/usr/lib/svxlink
+LOG_DIR=/var/log/svxlink
+CFG_DIR=/etc/svxlink
+DATA_DIR=/usr/share/svxlink
+TIMESTAMP_FORMAT="%Y-%m-%d %H:%M:%S"
+CARD_SAMPLE_RATE=48000
+
+[MODULES]
+Module1=SimplexLogic
+Module2=TclVoiceMail
+Module3=Help
+Module4=Parrot
+
+[SimplexLogic]
+TYPE=Simplex
+RX=Rx1
+TX=Tx1
+MODULES=Module1,Module2,Module3,Module4
+CALLSIGN=UR5KDK
+SHORT_IDENT_INTERVAL=60
+LONG_IDENT_INTERVAL=600
+
+<span class="cm">; === Приймач ===</span>
+[Rx1]
+TYPE=Local
+AUDIO_DEV=alsa:plughw:1,0  <span class="cm">; замініть на свою карту (arecord -l)</span>
+
+<span class="cm">; === Передавач ===</span>
+[Tx1]
+TYPE=Local
+AUDIO_DEV=alsa:plughw:1,0
+PTT_TYPE=GPIO
+PTT_PIN=gpio17  <span class="cm">; або Serial/RTS</span>
+TIMEOUT=300
+TX_DELAY=500</code></pre>
+<h3>7.2. Визначення звукової карти</h3>
+<p>Для правильного налаштування аудіо потрібно знати точне ім&#8217;я вашої звукової карти:</p>
+<pre><code><span class="cm"># Перелік звукових карт</span>
+aplay -l | grep -A1 "card\\|hw"
+
+cat /proc/asound/cards
+
+<span class="cm"># Тест аудіо (запис 3 секунди)</span>
+arecord -d 3 -f S16_LE -r 48000 -c 1 /tmp/test.wav
+aplay /tmp/test.wav</code></pre>
+<h2 id="connect">8. З&#8217;єднання Asterisk та SvxLink</h2>
+<p>Тепер налаштуємо SvxLink щоб він реєструвався в Asterisk як SIP-клієнт. Це дозволить маршрутизувати дзвінки між SIP-телефоном та радіоканалом.</p>
+<pre><code><span class="cm">; У /etc/svxlink/svxlink.d/ModuleSimplexLogic.conf</span>
+
+[GLOBAL]
+MODULE_PATH=/usr/lib/svxlink
+
+[SimplexLogic]
+TYPE=Simplex
+RX=Rx1
+TX=Tx1
+
+<span class="cm">; SIP підключення до Asterisk</span>
+NETWORK=Net1
+
+[Net1]
+TYPE=Network
+SIP_SERVER=127.0.0.1
+SIP_PORT=5060
+SIP_USER=svxlink
+SIP_PASSWORD=<span class="st">YOUR_SECURE_PASSWORD</span>
+SIP_AUTH_USER=svxlink
+NODE_ID=7000</code></pre>
+<p>Перезапустіть та перевірте:</p>
+<pre><code>systemctl restart svxlink
+systemctl status svxlink
+
+<span class="cm"># Перевірка реєстрації в Asterisk</span>
+asterisk -rx "pjsip show registrations"
+asterisk -rx "pjsip show contacts"</code></pre>
+<div class="svx-box ok">
+<b>✅ Все працює</b></p>
+<p>Якщо ви бачите SvxLink в списку реєстрацій Asterisk — з&#8217;єднання успішне. Тепер телефонуйте на номер <code>7000</code> з SIP-клієнта — ви почуєте радіоканал.</p>
+</div>
+<h2 id="radio">9. Підключення до радіостанції</h2>
+<h3>9.1. Аудіо інтерфейс</h3>
+<p>Для підключення до трансівера необхідно правильно підключити аудіо лінії. Нижче наведено базові варіанти.</p>
+<div class="svx-tbl-wrap">
+<table>
+<tr>
+<th>Метод</th>
+<th>Опис</th>
+<th>Складність</th>
+</tr>
+<tr>
+<td>USB звукова карта</td>
+<td>Прямо до лінії MIC/SPK трансівера</td>
+<td>Низька</td>
+</tr>
+<tr>
+<td>URI інтерфейсна плата</td>
+<td>Dedicated плата з COR/PTT</td>
+<td>Середня</td>
+</tr>
+<tr>
+<td>GPIO (Raspberry Pi)</td>
+<td>Прямо до чіпа радіостанції</td>
+<td>Низька</td>
+</tr>
+<tr>
+<td>Послідовний порт (RS-232)</td>
+<td>PTT через RTS/DTR</td>
+<td>Низька</td>
+</tr>
+</table>
+</div>
+<h3>9.2. Налаштування PTT (Push-To-Talk)</h3>
+<p>PTT керує передавачем. Налаштування залежить від обраного інтерфейсу:</p>
+<pre><code><span class="cm"># Для GPIO</span>
+usermod -aG gpio svxlink
+echo 17 > /sys/class/gpio/export
+echo out > /sys/class/gpio/gpio17/direction
+
+<span class="cm"># Або через послідовний порт (у svxlink.conf):</span>
+<span class="cm">; PTT_TYPE=Serial</span>
+<span class="cm">; SERIAL_PORT=/dev/ttyUSB0</span>
+<span class="cm">; SERIAL_PIN=RTS</span></code></pre>
+<h3>9.3. Перевірка аудіо ланцюга</h3>
+<pre><code><span class="cm"># Тест мікрофона (приймач)</span>
+arecord -D plughw:1,0 -d 3 -f S16_LE -r 48000 -c 1 /tmp/rx_test.wav
+aplay /tmp/rx_test.wav
+
+<span class="cm"># Тест передачі (PTT + SPK)</span>
+echo 1 > /sys/class/gpio/gpio17/value   <span class="cm"># PTT ON</span>
+aplay -D plughw:1,0 /usr/share/svxlink/sounds/Default/phonetic_alphabet/A.wav
+echo 0 > /sys/class/gpio/gpio17/value   <span class="cm"># PTT OFF</span></code></pre>
+<h2 id="security">10. Безпека та фаєрвол</h2>
+<p>Радіо-шлюз з відкритими SIP-порами в інтернет стає ціллю для атак з першого ж дня. Наступні кроки критично важливі.</p>
+<pre><code><span class="cm"># nftables правила для Asterisk</span>
+
+<span class="cm"># SIP сигналінг (5060) — лише з вашої підмережі</span>
+ip saddr 192.168.88.0/24 tcp dport 5060 accept
+
+<span class="cm"># RTP медіа (10000-20000)</span>
+ip saddr 192.168.88.0/24 udp dport 10000-20000 accept
+
+<span class="cm"># Або з конкретного SIP-транка</span>
+ip saddr <span class="st">SIP_TRUNK_IP</span> tcp dport 5060 accept</code></pre>
+<div class="svx-box err">
+<b>⛔ Ніколи не відкривайте 5060 назовні!</b></p>
+<p>Не проброшуйте SIP порт 5060 напряму в інтернет! Використовуйте VPN (WireGuard) або SIP проксі (Kamailio) для безпечного доступу. Якщо необхідно відкрити — сильні паролі + fail2ban обов&#8217;язково.</p>
+</div>
+<pre><code><span class="cm"># Fail2ban для Asterisk</span>
+apt install -y fail2ban
+
+cat > /etc/fail2ban/jail.d/asterisk.conf << 'EOF'
+[asterisk]
+enabled  = true
+port     = 5060
+filter   = asterisk
+logpath  = /var/log/asterisk/security
+maxretry = 3
+bantime  = 3600
+EOF
+
+systemctl enable fail2ban &#038;&#038; systemctl restart fail2ban</code></pre>
+<h2 id="troubleshoot">11. Вирішення проблем</h2>
+<div class="svx-tbl-wrap">
+<table>
+<tr>
+<th>Проблема</th>
+<th>Причина</th>
+<th>Рішення</th>
+</tr>
+<tr>
+<td>Немає реєстрації SvxLink</td>
+<td>Неправильний пароль/порт</td>
+<td><code>pjsip show registrations</code></td>
+</tr>
+<tr>
+<td>Немає звуку при дзвінку</td>
+<td>Неправильний аудіо пристрій</td>
+<td><code>arecord -l</code>, перевірити plughw:X,Y</td>
+</tr>
+<tr>
+<td>PTT не працює</td>
+<td>Немає доступу до GPIO</td>
+<td><code>usermod -aG gpio svxlink</code></td>
+</tr>
+<tr>
+<td>Перешкоди в аудіо</td>
+<td>RX/TX на одній карті</td>
+<td>Різні карти або мікшер ALSA</td>
+</tr>
+<tr>
+<td>SIP клієнт не з'єднується</td>
+<td>Фаєрвол блокує</td>
+<td>Перевірити nftables</td>
+</tr>
+</table>
+</div>
+<p>Для детальної діагностики:</p>
+<pre><code><span class="cm"># Консоль Asterisk</span>
+asterisk -rvvv
+> pjsip show registrations
+> pjsip show endpoints
+> core set verbose 5
+
+<span class="cm"># Логи SvxLink</span>
+tail -f /var/log/svxlink/svxlink.log</code></pre>
+<h2 id="conclusion">12. Підсумки</h2>
+<p>Встановлення радіо-шлюзу на базі Asterisk + SvxLink дозволяє розширити можливості вашої аматорської радіостанції — підключатися до неї з будь-якого кутка світу через SIP-телефон. Система може бути додатково налаштована для підтримки EchoLink, DMR мостів, автоматичних репетиторів та інших сервісів аматорського радіозв'язку.</p>
+<p>Головне — не забувайте про безпеку. SIP-сервер повинен бути надійно захищений: сильні паролі, fail2ban, обмежений доступ, та VPN для віддаленого підключення. 73!</p>
+</div>
 
 </div>
 <script src="../../assets/script.js"></script>
