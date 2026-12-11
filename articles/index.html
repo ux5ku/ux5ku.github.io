@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Сайт радіоаматора UX5KU - огляди рацій, антен, програмного забезпечення">
+<meta name="author" content="UX5KU">
+<title>Статті — UX5KU</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="content">
+
+<h1>Статті</h1>
+<p>Усі статті сайту радіоаматора UX5KU.</p>
+<input type="text" class="search-box" placeholder="Пошук статей..." onkeyup="filterArticles(this.value)">
+<div id="articles-list">
+<div class="article-card"><h3><a href="../articles/asterisk-svxlink/index.html">Asterisk vs SvxLink радіо-шлюз для радіоаматорів</a></h3><div class="meta">18 серпня 2026 · Категорія: Статті</div><p class="excerpt">Налаштування PBX Asterisk та SvxLink — простий старт для радіоаматора.</p></div>
+<div class="article-card"><h3><a href="../baofeng/index.html">Baofeng — огляди та прошивки</a></h3><div class="meta">Огляди · Категорія: Радіостанції</div><p class="excerpt">Повний перелік прошивок та програм для радіостанцій Baofeng.</p></div>
+<div class="article-card"><h3><a href="../zastone/index.html">Zastone — огляди та налаштування</a></h3><div class="meta">Огляди · Категорія: Радіостанції</div><p class="excerpt">Радіостанції Zastone: огляди, налаштування, прошивки.</p></div>
+<div class="article-card"><h3><a href="../icom/index.html">Icom — огляди та інструкції</a></h3><div class="meta">Огляди · Категорія: Радіостанції</div><p class="excerpt">Професійні радіостанції Icom: огляди, налаштування.</p></div>
+<div class="article-card"><h3><a href="../tyt/index.html">TYT — DMR та прошивки</a></h3><div class="meta">Огляди · Категорія: Радіостанції</div><p class="excerpt">Рації TYT: MD-380, MD-390. DMR-налаштування, прошивки.</p></div>
+<div class="article-card"><h3><a href="../category/svxlink/index.html">SVXLink — VoIP-шлюз</a></h3><div class="meta">Софт · Категорія: SVXLink</div><p class="excerpt">Налаштування SVXLink: Reflector, EchoLink, конфігурація.</p></div>
+<div class="article-card"><h3><a href="../category/sdr-software/index.html">SDR Software</a></h3><div class="meta">Софт · Категорія: SDR</div><p class="excerpt">Програми для SDR-приймачів: SDR#, GQRX, HDSDR.</p></div>
+<div class="article-card"><h3><a href="../category/digital/index.html">Цифрові режими</a></h3><div class="meta">Софт · Категорія: Digital</div><p class="excerpt">WSJT-X, FLDIGI — FT8, JT65, JT9.</p></div>
+<div class="article-card"><h3><a href="../category/echolink-help/index.html">EchoLink — Довідка</a></h3><div class="meta">Довідники · Категорія: EchoLink</div><p class="excerpt">Повна довідка по налаштуванню EchoLink.</p></div>
+<div class="article-card"><h3><a href="../category/dmr-info/index.html">DMR — Інформація</a></h3><div class="meta">Довідники · Категорія: DMR</div><p class="excerpt">DMR: Color Code, Talk Groups, BrandMeister.</p></div>
+</div>
+<script>
+function filterArticles(q){q=q.toLowerCase();var cards=document.querySelectorAll('.article-card');cards.forEach(function(c){var t=c.textContent.toLowerCase();c.style.display=t.indexOf(q)>-1?'':'none'})}
+</script>
+
+</div>
+<script src="../assets/script.js"></script>
+</body>
+</html>
